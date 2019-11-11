@@ -1,5 +1,5 @@
 Name:          jackson-core
-Version:       2.9.8
+Version:       2.9.9
 Release:       1%{?dist}
 Summary:       Core part of Jackson
 License:       ASL 2.0
@@ -49,6 +49,9 @@ sed -i 's/\r//' LICENSE NOTICE
 %license LICENSE NOTICE
 
 %changelog
+* Wed Jul 31 2019 Red Hat PKI Team <rhcs-maint@redhat.com> - 2.9.9-1
+- Update to latest upstream release
+
 * Wed Feb 06 2019 Mat Booth <mat.booth@redhat.com> - 2.9.8-1
 - Update to latest upstream release
 
