@@ -1,15 +1,20 @@
 Name:          jackson-core
-Version:       2.9.8
+Version:       2.10.0
 Release:       1%{?dist}
 Summary:       Core part of Jackson
 License:       ASL 2.0
-URL:           https://github.com/FasterXML/jackson-core/
-Source0:       https://github.com/FasterXML/jackson-core/archive/%{name}-%{version}.tar.gz
+URL:           https://github.com/FasterXML/jackson-core
+Source0:       %{url}/archive/%{name}-%{version}.tar.gz
 
 BuildRequires:  maven-local
 BuildRequires:  mvn(com.fasterxml.jackson:jackson-base:pom:) >= %{version}
 BuildRequires:  mvn(com.google.code.maven-replacer-plugin:replacer)
 BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
+
+%ifarch %{arm}
+# Speed up builds on 32bit arm in case we get such a builder
+BuildRequires: java-1.8.0-openjdk-aarch32-devel
+%endif
 
 BuildArch:      noarch
 
@@ -28,6 +33,8 @@ This package contains API documentation for %{name}.
 
 # Remove plugins unnecessary for RPM builds
 %pom_remove_plugin ":maven-enforcer-plugin"
+%pom_remove_plugin "org.jacoco:jacoco-maven-plugin"
+%pom_remove_plugin "org.moditect:moditect-maven-plugin"
 
 cp -p src/main/resources/META-INF/LICENSE .
 cp -p src/main/resources/META-INF/NOTICE .
@@ -49,6 +56,12 @@ sed -i 's/\r//' LICENSE NOTICE
 %license LICENSE NOTICE
 
 %changelog
+* Tue Nov 12 2019 Red Hat PKI Team <rhcs-maint@redhat.com> - 2.10.0-1
+- Update to latest upstream release
+
+* Wed Jul 31 2019 Red Hat PKI Team <rhcs-maint@redhat.com> - 2.9.9-1
+- Update to latest upstream release
+
 * Wed Feb 06 2019 Mat Booth <mat.booth@redhat.com> - 2.9.8-1
 - Update to latest upstream release
 
